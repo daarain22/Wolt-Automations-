@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLT Automations | Innovate. Automate. Achieve.</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+            scroll-behavior: smooth;
+        }
+        .header-bg {
+            background-color: #1A365D; /* Deep Navy Blue */
+        }
+        .primary-color {
+            color: #4CAF50; /* Green - Trustworthy and Growth */
+        }
+        .bg-primary {
+            background-color: #4CAF50;
+        }
+        .bg-primary:hover {
+            background-color: #449D48;
+        }
+        /* Typing Animation Cursor */
+        .typing-text {
+            border-right: .15em solid #4CAF50; /* The cursor */
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        /* Custom typing animation for the header effect */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        /* Blinking cursor effect */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #4CAF50; }
+        }
+        /* Modular Card Animation */
+        .module-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border-left: 5px solid transparent;
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-left-color: #4CAF50;
+        }
+        /* Modal Background Blur */
+        .modal-bg {
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="header-bg text-white shadow-xl fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-extrabold tracking-widest">
+                <span class="primary-color">WOLT</span> AUTOMATIONS
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#services" class="hover:text-primary-color transition duration-150 ease-in-out">Services</a>
+                <a href="#projects" class="hover:text-primary-color transition duration-150 ease-in-out">Projects</a>
+                <a href="#contact-trigger" class="bg-primary text-white px-4 py-2 rounded-full shadow-lg hover:bg-green-600 transition duration-150 ease-in-out" onclick="openContactModal('General Inquiry')">Get In Touch</a>
+            </nav>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-white p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-color">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 transition-all duration-300">
+            <a href="#services" class="block px-4 py-2 text-base font-medium text-white hover:bg-gray-700/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Services</a>
+            <a href="#projects" class="block px-4 py-2 text-base font-medium text-white hover:bg-gray-700/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Projects</a>
+            <a href="#contact-trigger" class="block px-4 py-2 text-base font-medium text-white bg-primary mt-2 mx-4 rounded-full text-center hover:bg-green-600" onclick="openContactModal('General Inquiry'); document.getElementById('mobile-menu').classList.add('hidden')">Get In Touch</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Section - Typing Animation -->
+        <section class="bg-gray-100 min-h-[70vh] flex items-center justify-center py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 id="typing-brand" class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight mb-4 min-h-[70px]"></h1>
+                <p id="typing-tagline" class="mt-4 max-w-4xl mx-auto text-2xl sm:text-3xl font-medium text-gray-700 min-h-[40px]"></p>
+                <p id="typing-motto" class="mt-4 max-w-4xl mx-auto text-xl text-gray-500 min-h-[30px]"></p>
+                <div class="mt-12">
+                    <button class="bg-primary text-white px-8 py-4 text-xl font-semibold rounded-full shadow-2xl hover:bg-green-600 transition duration-500 transform hover:scale-105 animate-pulse" onclick="openContactModal('Start Automation Audit')">
+                        Start Your Automation Journey
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="py-12 bg-white text-center shadow-inner">
+            <p class="text-2xl font-bold text-gray-900 italic max-w-4xl mx-auto px-4">
+                "Incorporating intelligent automations isn't a luxury—it's the only way to scale sustainably and stay ahead of competitors."
+            </p>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-4">Our High-Impact Automation Services</h2>
+                <p class="text-lg text-gray-500 text-center mb-16 max-w-2xl mx-auto">We streamline your operations by blending human expertise with state-of-the-art AI technology.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Service Card 1: Web Development -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('Web Development & Design')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#9881; <!-- Cog Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Web & E-Commerce Platform Design</h3>
+                        <p class="text-gray-600 mb-4">We design and deliver high-performance websites and complete e-commerce solutions (Shopify, Woocommerce) with built-in payment gateways enabled—all ready within seven days, each with a custom chatbot integrated.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+
+                    <!-- Service Card 2: AI Automation -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('AI Automation & Workflow')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#129302; <!-- Robot Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Intelligent Business Automation</h3>
+                        <p class="text-gray-600 mb-4">Automate anything: from email responses and scheduling (voice agents for appointments) to building complex, knowledge-based customer support chatbots and ticket creation (Zoho, CRM) systems.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+
+                    <!-- Service Card 3: Custom AI Apps -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('Custom AI Application Development')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#128187; <!-- Laptop Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Custom AI Application Development</h3>
+                        <p class="text-gray-600 mb-4">Deliver a wide range of custom applications, including advanced summarizer tools, sentiment analysis engines, and bespoke CRM integrations that create tickets for customer queries based on their needs.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+
+                    <!-- Service Card 4: SEO Automation -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('SEO Content Automation')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#128200; <!-- Chart Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">SEO Content & Audit Automation</h3>
+                        <p class="text-gray-600 mb-4">We create powerful automations for Search Engine Optimization, including in-depth content auditing and the generation of new, optimized content designed to quickly boost your page rankings.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+                    
+                    <!-- Service Card 5: Logo Building -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('Logo & Brand Identity')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#127912; <!-- Art Palette Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Logo Creation & Brand Identity</h3>
+                        <p class="text-gray-600 mb-4">Get your professional logo identity ready in two to three days. We deliver the first version with more than five unique variations for you to choose from, ensuring an eye-catching and trustworthy design.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+
+                    <!-- Service Card 6: Marketing & Ads -->
+                    <div class="module-card bg-white p-8 rounded-xl shadow-lg border border-gray-200" onclick="openContactModal('UGC & Video Ad Creation')">
+                        <div class="text-4xl primary-color mb-4">
+                            &#128249; <!-- Video Camera Icon -->
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">UGC, Image & Video Ad Creation</h3>
+                        <p class="text-gray-600 mb-4">Creation of high-impact image and video ads based on client products. We provide three to four variations of each ad type (including product placement) to optimize your marketing campaigns for maximum conversion.</p>
+                        <span class="text-sm font-medium primary-color cursor-pointer hover:underline">Click to start your project &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Section -->
+        <section id="projects" class="py-20 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-4">Validated Automation Projects</h2>
+                <p class="text-lg text-gray-500 text-center mb-16 max-w-2xl mx-auto">See how our custom solutions deliver measurable growth and operational clarity.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1: Voice Agent & Appointment System -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-color hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold primary-color mb-2">AI-Powered Appointment Voice Agent</h3>
+                        <p class="text-gray-700 mb-4">A custom voice agent built to handle client appointment inquiries, confirm bookings, and provide daily scheduling reports to the executive team, eliminating administrative overhead.</p>
+                        <p class="text-sm text-gray-500">Service: Intelligent Business Automation</p>
+                    </div>
+
+                    <!-- Project 2: SEO Content Generation -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-color hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold primary-color mb-2">Automated Content Ranking System</h3>
+                        <p class="text-gray-700 mb-4">Designed an end-to-end SEO automation system that audits existing website content, identifies ranking gaps, and generates optimized draft articles needed to boost search engine visibility.</p>
+                        <p class="text-sm text-gray-500">Service: SEO Content & Audit Automation</p>
+                    </div>
+
+                    <!-- Project 3: CRM Ticket Creation -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-color hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold primary-color mb-2">Customer Query to CRM Integration</h3>
+                        <p class="text-gray-700 mb-4">Developed a solution that monitors social media and email channels, automatically performs sentiment analysis on incoming queries, and creates prioritized support tickets in the client's Zoho CRM system.</p>
+                        <p class="text-sm text-gray-500">Service: Custom AI Application Development</p>
+                    </div>
+
+                    <!-- Project 4: E-Commerce Solution -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-color hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold primary-color mb-2">Full-Stack Shopify Deployment</h3>
+                        <p class="text-gray-700 mb-4">Delivered a fully functional e-commerce website for a client within a week, complete with secure payment gateway integration, inventory management setup, and automated order confirmation emails.</p>
+                        <p class="text-sm text-gray-500">Service: Web & E-Commerce Platform Design</p>
+                    </div>
+
+                    <!-- Project 5: UGC Ad Creation -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-primary-color hover:shadow-2xl transition duration-300">
+                        <h3 class="text-xl font-bold primary-color mb-2">Multi-Variant Image Ad Campaign</h3>
+                        <p class="text-gray-700 mb-4">Created four distinct variations of high-quality image ads for a new product launch, focusing on different target demographics to maximize conversion rates across multiple social media platforms.</p>
+                        <p class="text-sm text-gray-500">Service: UGC, Image & Video Ad Creation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-header-bg text-white text-center">
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 max-w-4xl mx-auto">
+                Don't Get Left Behind. <span class="primary-color">The Future of Business is Automated.</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                If you aren't adapting with AI, your competitors are. Let us provide the blueprint for your advantage.
+            </p>
+            <button class="bg-primary text-white px-10 py-4 text-xl font-semibold rounded-full shadow-2xl hover:bg-green-600 transition duration-500 transform hover:scale-110" onclick="openContactModal('Strategic Consultation')">
+                Request a Free Consultation
+            </button>
+        </section>
+
+        <!-- Placeholder for Contact Modal Anchor -->
+        <div id="contact-trigger"></div>
+    </main>
+
+    <!-- Floating Chatbot Button -->
+    <button id="chatbot-button" class="fixed bottom-6 right-6 w-16 h-16 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white z-40 transition duration-300 hover:scale-110">
+        <svg id="chat-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"></path></svg>
+        <svg id="close-icon" class="w-8 h-8 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+
+    <!-- Chatbot Widget (hidden by default) -->
+    <div id="chatbot-widget" class="fixed bottom-24 right-6 w-80 h-[400px] bg-white rounded-xl shadow-2xl border border-gray-300 z-40 hidden flex-col transition duration-300">
+        <div class="p-4 bg-header-bg text-white rounded-t-xl flex justify-between items-center">
+            <h3 class="font-bold">WOLT AI Assistant</h3>
+            <span class="text-xs text-gray-400">Ask us anything!</span>
+        </div>
+        <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-sm">
+            <!-- Initial Message -->
+            <div class="flex justify-start">
+                <div class="bg-gray-200 p-3 rounded-xl rounded-tl-none max-w-[85%] shadow-sm">
+                    Hello! I'm your AI assistant. How can I guide you through WOLT's automation services today?
+                </div>
+            </div>
+            <!-- Quick Options -->
+             <div class="flex justify-start">
+                <div class="bg-gray-200 p-3 rounded-xl rounded-tl-none max-w-[85%] shadow-sm text-xs">
+                    Try asking: "Tell me about e-commerce" or "I need a logo".
+                </div>
+            </div>
+        </div>
+        <div class="p-4 border-t border-gray-200">
+            <input type="text" id="chat-input" placeholder="Type your question..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-color">
+        </div>
+    </div>
+    
+    <!-- Contact Modal (hidden by default) -->
+    <div id="contact-modal" class="fixed inset-0 hidden items-center justify-center z-[100] modal-bg transition-opacity duration-300 backdrop-blur-sm bg-black/50">
+        <div class="bg-white rounded-xl shadow-2xl p-6 sm:p-10 w-full max-w-md m-4 transform transition-transform duration-300 scale-95 opacity-0" id="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Get In Touch: <span id="modal-service-title" class="primary-color">General I
